@@ -19,7 +19,7 @@ module.exports = {
   _value_type: $ => choice(seq($.forall, $._type1), $._type1), // seq(optional($.forall), alias($._type1, $.type1)),
   tuple_or_parenthesized_type: $ => seq('(', sep1(',', $._value_type), ')'),
   _value_type_leaf: $ =>
-    choice($.tuple_or_parenthesized_type, $._type_atom, $.sequence_type),
+    choice($.tuple_or_parenthesized_type, $._type_atom, $.sequence_type, $.record),
 
   // TODO refer back to hashes again. Can it also be ##builtin hash?
   _type_atom: $ => choice($._hash_qualified, $.unit),

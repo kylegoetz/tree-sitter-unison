@@ -48737,12 +48737,12 @@ data.Graph.sccs.crawl graph seen stk node =
                 (regular_identifier))
               (operator)
               (path)
-              (regular_identifier))))
-        (regular_identifier)
-        (tuple_or_parenthesized
-          (regular_identifier)
-          (regular_identifier))
-        (regular_identifier)))))
+              (regular_identifier)
+              (regular_identifier)
+              (tuple_or_parenthesized
+                (regular_identifier)
+                (regular_identifier))
+              (regular_identifier))))))))
 
 ===
 data.Graph.sccs.crawl.doc
@@ -60370,9 +60370,9 @@ data.List.insertSortedDistinct a = cases
                     (path)
                     (operator)
                     (path)
-                    (regular_identifier))))
-              (regular_identifier)
-              (regular_identifier))))))))
+                    (regular_identifier)
+                    (regular_identifier)
+                    (regular_identifier)))))))))))
 
 ===
 data.List.insertSortedDistinct.doc
@@ -186934,11 +186934,11 @@ Int.ediv x y =
                 (regular_identifier)
                 (operator)
                 (path)
-                (regular_identifier))))
-          (tuple_or_parenthesized
-            (path)
-            (regular_identifier)
-            (regular_identifier)))))))
+                (regular_identifier)
+                (tuple_or_parenthesized
+                  (path)
+                  (regular_identifier)
+                  (regular_identifier))))))))))
 
 ===
 Int.ediv.doc
@@ -249605,12 +249605,12 @@ Text.alignLeftWith w padChar txt =
               (regular_identifier)
               (operator)
               (path)
-              (regular_identifier))))
-        (regular_identifier)
-        (tuple_or_parenthesized
-          (path)
-          (regular_identifier)
-          (regular_identifier))))))
+              (regular_identifier)
+              (regular_identifier)
+              (tuple_or_parenthesized
+                (path)
+                (regular_identifier)
+                (regular_identifier)))))))))
 
 ===
 Text.alignLeftWith.doc
@@ -271918,19 +271918,19 @@ time.LocalTime.toBasicISO8601 = cases
                       (path)
                       (operator)
                       (path)
-                      (regular_identifier))))
-                (tuple_or_parenthesized
-                  (path)
-                  (operator)
-                  (literal_char))
-                (tuple_or_parenthesized
-                  (regular_identifier)
-                  (nat)
-                  (literal_text)
-                  (tuple_or_parenthesized
-                    (path)
-                    (regular_identifier)
-                    (regular_identifier)))))))))))
+                      (regular_identifier)
+                      (tuple_or_parenthesized
+                        (path)
+                        (operator)
+                        (literal_char))
+                      (tuple_or_parenthesized
+                        (regular_identifier)
+                        (nat)
+                        (literal_text)
+                        (tuple_or_parenthesized
+                          (path)
+                          (regular_identifier)
+                          (regular_identifier))))))))))))))
 
 ===
 time.LocalTime.toBasicISO8601.doc
@@ -272066,19 +272066,19 @@ time.LocalTime.toText = cases
                       (path)
                       (operator)
                       (path)
-                      (regular_identifier))))
-                (tuple_or_parenthesized
-                  (path)
-                  (operator)
-                  (literal_char))
-                (tuple_or_parenthesized
-                  (regular_identifier)
-                  (nat)
-                  (literal_text)
-                  (tuple_or_parenthesized
-                    (path)
-                    (regular_identifier)
-                    (regular_identifier)))))))))))
+                      (regular_identifier)
+                      (tuple_or_parenthesized
+                        (path)
+                        (operator)
+                        (literal_char))
+                      (tuple_or_parenthesized
+                        (regular_identifier)
+                        (nat)
+                        (literal_text)
+                        (tuple_or_parenthesized
+                          (path)
+                          (regular_identifier)
+                          (regular_identifier))))))))))))))
 
 ===
 time.LocalTime.toText.doc
