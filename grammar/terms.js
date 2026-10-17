@@ -44,6 +44,7 @@ module.exports = {
         choice(
           $.as_pattern,
           $.parenthesized_or_tuple_pattern,
+          $.record_pattern,
         ),
         layoutBlock($, '='),
       ),

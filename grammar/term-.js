@@ -5,6 +5,7 @@ const patterns = require("./pattern-matching");
 const conditionals = require("./conditionals");
 const delayed = require("./delayed-computation");
 const blocks = require("./blocks");
+const records = require("./records");
 
 /**
  * There are five types of top-level patterns:
@@ -23,6 +24,7 @@ module.exports = {
   ...conditionals,
   ...delayed,
   ...blocks,
+  ...records,
 
   type_signature: $ =>
     seq(

@@ -28,6 +28,10 @@ typedef enum {
     GUARD_LAYOUT_START,
     DESTRUCTURE_START,
     TEXT_LITERAL,
+    RECORD_ACCESS_AT,
+    RECORD_READ_AT,
+    RECORD_START,
+    RECORD_UPDATE_START,
     FAIL, // always last in list
 } Sym;
 
@@ -54,6 +58,10 @@ static char *sym_names[] = {
     "guard layout start",
     "destructure start",
     "text literal",
+    "record access @",
+    "record read @",
+    "record start",
+    "record update start",
     "fail",
 };
 
@@ -79,6 +87,7 @@ typedef struct {
   TSLexer *lexer;
   const bool *symbols;
   indent_vec *indents;
+  bool spaced;
 #ifdef DEBUG
 	int marked;
 	char *marked_by;
