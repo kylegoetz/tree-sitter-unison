@@ -26,15 +26,11 @@ module.exports = {
     $.type_constructor
   ),
 
-  _type_rhs: $ => sep1('|', choice($._value_type, $.record)),
+  _type_rhs: $ => sep1('|', $._value_type),
 
   // Record type
-  record: $ => seq(
-    '{',
-    sep(',', $.record_field),
-    optional(','),
-    '}',
-  ),
+  record: $ => seq('{', optional($._record_fields_inline), optional(seq('|', field('row', $._value_type))), '}'),
+  _record_fields_inline: $ => seq(sep1(',', $.record_field), optional(',')),
   record_field: $ => seq(alias($.wordy_id, $.field_name), ':', field('type', $._value_type)),
 
   gadt: $ => seq(

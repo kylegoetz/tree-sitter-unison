@@ -79,7 +79,8 @@ bool tree_sitter_unison_external_scanner_scan(void *indents_v, TSLexer *lexer, c
   State state = {
     .lexer = lexer,
     .symbols = syms,
-    .indents = indents
+    .indents = indents,
+    .spaced = isws(lexer->lookahead),
   };
   LOG(WARN, "===================\nBeginning scanner\n");
   debug_state(&state);

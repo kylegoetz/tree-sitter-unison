@@ -3,7 +3,7 @@ module.exports = {
   watch_expression: ($) =>
     seq(
       $._watch_start,
-      $._watch_expression
+      $._watch_expression,
     ),
   test_watch_expression: ($) =>
     seq(choice("test>", "test.io>"), $._watch_expression),

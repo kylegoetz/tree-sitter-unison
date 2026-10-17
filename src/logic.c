@@ -528,6 +528,7 @@ static Result close_layout_in_list(State *state) {
       break;
     }
     case ',': {
+      if (in_record(state)) return res_fail;
       Result res = layout_end("close_layout_in_list: ,", state);
       SHORT_SCANNER;
       return res_fail;
@@ -634,9 +635,31 @@ static Result text_literal(State *state) {
  *   - '|' in a quasiquote, since it can be followed by symbolic operator characters, which would be consumed
  * TODO: should this handle -> instead of layout_start handling it?
  */
+static Result record_at(State *state) {
+  if (PEEK != '@') return res_cont;
+  S_ADVANCE;
+  MARK("record @", state);
+  // x@(..), x@[..] etc. are as-patterns, not field access.
+  if (!isws(PEEK) && PEEK != '{' && PEEK != '_' && PEEK < 0x80 && !isalpha(PEEK)) return res_fail;
+  // r@x and r @ x project; f @x applies f to a block's field read.
+  Sym at = (!state->spaced || isws(PEEK) || PEEK == '{') && SYM(RECORD_ACCESS_AT)
+    ? RECORD_ACCESS_AT : RECORD_READ_AT;
+  if (at == RECORD_READ_AT) {
+    bool in_update = false;
+    for (uint32_t i = 0; i < state->indents->len; i++) {
+      if (state->indents->data[i] == RECORD_UPDATE_INDENT) in_update = true;
+    }
+    if (!in_update) return res_fail;
+  }
+  // Leave the reserved @rewrite keyword to the internal lexer.
+  if (at == RECORD_READ_AT && PEEK == 'r' && token("rewrite", state)) return res_fail;
+  return SYM(at) ? finish(at, "record @") : res_fail;
+}
+
 static Result inline_tokens(State *state) {
   LOG(INFO, "inline_tokens (%u, %c)\n", COL, PEEK);
   switch (PEEK) {
+    case '@': return record_at(state);
     case '"': { // consume a text literal, failing if malformed or disallowed
       Result res = text_literal(state);
       SHORT_SCANNER;
@@ -682,6 +705,8 @@ static Result inline_tokens(State *state) {
       return res_fail;
     }
     case ',': {
+      // Record fields are comma-separated; only `}` closes a record.
+      if (in_record(state)) return res_fail;
       if (SYM(COMMA_END)) {
         return finish(COMMA_END, "inline_tokens: COMMA_END");
       }
@@ -839,6 +864,8 @@ static Result newline_token(State *state) {
     return minus(state);
   }
   switch (PEEK) {
+    case '}': return layout_end("record close", state);
+    case '@': return record_at(state);
     SYMBOLIC_CASES:
     case '`': {
       if (PEEK == '+') {
@@ -922,6 +949,13 @@ static Result init(State *state) {
 
   Result res = eof(state);
   SHORT_SCANNER;
+
+  if (SYM(RECORD_START) || SYM(RECORD_UPDATE_START)) {
+    // Braces, rather than indentation, delimit record fields.
+    bool update = SYM(RECORD_UPDATE_START);
+    push(update ? RECORD_UPDATE_INDENT : RECORD_INDENT, state);
+    return finish(update ? RECORD_UPDATE_START : RECORD_START, "record start");
+  }
 
   /**
    * It is almost always the right thing to do to start
