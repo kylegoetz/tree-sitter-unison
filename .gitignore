@@ -16,3 +16,7 @@ CHANGELOG.md
 !/grammar/**/*.js
 !/test/corpus/**/*.txt
 !/src/**/*
+
+# Whitelist nix flake files
+!flake.nix
+!flake.lock
