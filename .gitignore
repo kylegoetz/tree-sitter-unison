@@ -21,3 +21,7 @@ CHANGELOG.md
 # Whitelist nix flake files
 !flake.nix
 !flake.lock
+
+# Direnv
+.envrc
+.direnv/
