@@ -63,7 +63,7 @@ static bool token(const char *restrict s, State *state) {
         state->lexer->advance(state->lexer, false);
     }
     // Check token end
-    return (PEEK == 0 || PEEK == ' ' || PEEK == '\n' || PEEK == '(' || PEEK == ')' || PEEK == '[' || PEEK == ']');
+    return (PEEK == 0 || PEEK == ' ' || is_newline(PEEK) || PEEK == '(' || PEEK == ')' || PEEK == '[' || PEEK == ']');
 }
 
 /**
