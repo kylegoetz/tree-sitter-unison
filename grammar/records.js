@@ -15,24 +15,24 @@ module.exports = {
 
   record_access: $ => prec.left(3, seq(
     field('record', $._term_leaf),
-    alias($._record_access_at, $.at_token),
+    alias($._record_access_at, '@'),
     alias($.wordy_id, $.field_name),
     optional(token.immediate('.set')),
   )),
   record_accessor: $ => prec(1, seq(
     '(',
-    alias('@', $.at_token),
+    '@',
     alias($.imm_wordy_id, $.field_name),
     optional(token.immediate('.set')),
     ')',
   )),
   record_field_read: $ => seq(
-    alias($._record_read_at, $.at_token),
+    alias($._record_read_at, '@'),
     alias($.imm_wordy_id, $.field_name),
   ),
   record_update: $ => prec.left(3, seq(
     field('record', $._term_leaf),
-    alias($._record_access_at, $.at_token),
+    alias($._record_access_at, '@'),
     '{', $._record_update_start, sep($._record_comma, $.record_literal_field), $._layout_end, '}',
   )),
 }

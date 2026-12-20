@@ -365,15 +365,12 @@ mapped = List.map (@name) [{ name: "Alice" }]
         (tuple_or_parenthesized
           (record_access
             (regular_identifier)
-            (at_token)
             (field_name))
           (record_access
             (regular_identifier)
-            (at_token)
             (field_name))
           (record_access
             (regular_identifier)
-            (at_token)
             (field_name))))))
   (term_declaration
     (term_definition
@@ -384,9 +381,7 @@ mapped = List.map (@name) [{ name: "Alice" }]
         (record_access
           (record_access
             (regular_identifier)
-            (at_token)
             (field_name))
-          (at_token)
           (field_name)))))
   (term_declaration
     (term_definition
@@ -397,7 +392,6 @@ mapped = List.map (@name) [{ name: "Alice" }]
             (tuple_or_parenthesized
               (regular_identifier)
               (nat))
-            (at_token)
             (field_name))
           (record_access
             (tuple_or_parenthesized
@@ -405,14 +399,12 @@ mapped = List.map (@name) [{ name: "Alice" }]
                 (record_literal_field
                   (field_name)
                   (nat))))
-            (at_token)
             (field_name))
           (record_access
             (record_literal
               (record_literal_field
                 (field_name)
                 (nat)))
-            (at_token)
             (field_name))))))
   (term_declaration
     (term_definition
@@ -423,17 +415,14 @@ mapped = List.map (@name) [{ name: "Alice" }]
         (tuple_or_parenthesized
           (record_access
             (regular_identifier)
-            (at_token)
             (field_name))
           (regular_identifier)
           (record_access
             (regular_identifier)
-            (at_token)
             (field_name))
           (regular_identifier)
           (record_access
             (regular_identifier)
-            (at_token)
             (field_name))
           (regular_identifier)))))
   (term_declaration
@@ -442,10 +431,8 @@ mapped = List.map (@name) [{ name: "Alice" }]
       (block_term
         (tuple_or_parenthesized
           (record_accessor
-            (at_token)
             (field_name))
           (record_accessor
-            (at_token)
             (field_name))))))
   (term_declaration
     (term_definition
@@ -454,7 +441,6 @@ mapped = List.map (@name) [{ name: "Alice" }]
         (path)
         (regular_identifier)
         (record_accessor
-          (at_token)
           (field_name))
         (literal_list
           (record_literal
@@ -485,22 +471,18 @@ nested r = r@{x: f @inner@y, y: (n -> @x + n) 1}
       (block_term
         (record_update
           (regular_identifier)
-          (at_token)
           (record_literal_field
             (field_name)
             (record_field_read
-              (at_token)
               (field_name))
             (operator)
             (nat))
           (record_literal_field
             (field_name)
             (record_field_read
-              (at_token)
               (field_name))
             (operator)
             (record_field_read
-              (at_token)
               (field_name)))))))
   (term_declaration
     (term_definition
@@ -511,15 +493,11 @@ nested r = r@{x: f @inner@y, y: (n -> @x + n) 1}
           (record_access
             (record_access
               (regular_identifier)
-              (at_token)
               (field_name))
-            (at_token)
             (field_name))
-          (at_token)
           (record_literal_field
             (field_name)
             (record_field_read
-              (at_token)
               (field_name))
             (operator)
             (nat))))))
@@ -530,13 +508,11 @@ nested r = r@{x: f @inner@y, y: (n -> @x + n) 1}
       (block_term
         (record_update
           (regular_identifier)
-          (at_token)
           (record_literal_field
             (field_name)
             (path)
             (regular_identifier)
             (record_field_read
-              (at_token)
               (field_name)))))))
   (term_declaration
     (term_definition
@@ -545,11 +521,9 @@ nested r = r@{x: f @inner@y, y: (n -> @x + n) 1}
       (block_term
         (record_update
           (regular_identifier)
-          (at_token)
           (record_literal_field
             (field_name)
             (record_field_read
-              (at_token)
               (field_name)))))))
   (term_declaration
     (term_definition
@@ -558,18 +532,15 @@ nested r = r@{x: f @inner@y, y: (n -> @x + n) 1}
       (block_term
         (record_update
           (regular_identifier)
-          (at_token)
           (record_literal_field
             (field_name)
             (record_field_read
-              (at_token)
               (field_name))
             (operator)
             (nat))
           (record_literal_field
             (field_name)
             (record_field_read
-              (at_token)
               (field_name)))))))
   (term_declaration
     (term_definition
@@ -578,15 +549,12 @@ nested r = r@{x: f @inner@y, y: (n -> @x + n) 1}
       (block_term
         (record_update
           (regular_identifier)
-          (at_token)
           (record_literal_field
             (field_name)
             (regular_identifier)
             (record_access
               (record_field_read
-                (at_token)
                 (field_name))
-              (at_token)
               (field_name)))
           (record_literal_field
             (field_name)
@@ -594,7 +562,6 @@ nested r = r@{x: f @inner@y, y: (n -> @x + n) 1}
               (literal_function
                 (regular_identifier)
                 (record_field_read
-                  (at_token)
                   (field_name))
                 (operator)
                 (regular_identifier)))
