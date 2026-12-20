@@ -21,6 +21,8 @@ All notable changes to this project will be documented in this file.
 - GH-162 -
 - GH-163 - `unit` is included as a `_term_leaf`. This greatly simplifies parsing function application vs relying on recognizing an empty `tuple_or_parenthesized`.
 - do block with destructuring bind works
+- scanner accepts `\r` and `\f` as keyword terminators so CRLF files parse (@skykanin)
+- watch expressions now wrap their body in layout start/end tokens (@skykanin)
 
 ### New
 
@@ -36,6 +38,9 @@ All notable changes to this project will be documented in this file.
 - `_block_term` is now a named node: `block_term` to improve testing to ensure a statement doesn't consume a subsequent expression as part of the initial statement (see GH-170)
 - removed the following named nodes in favor of string literals: if, then, else, let, do, use, match, cases, handle, with, where, pipe, otherwise, type, ability, structural, unique, namespace, rewrite, links, forall, =, :, ->, at_token, dot
 - GADT support added. Introduced named nodes `gadt`, `gadt_constructor`, `data_constructor`, `constructor_argument`, and `constructor_return_type`
+- GH-180 - Anonymous records support added (@skykanin):
+  - Record types (`record`, `record_field`) now support optional row variables (`{ x: Nat | r }`) and can appear in value type positions
+  - Introduced named nodes `record_literal`, `record_literal_field`, `record_pattern`, `record_pattern_field`, `record_access`, `record_accessor`, `record_field_read`, `record_update`, and `field_name`
 
 ## [2.1.3] - 2026-02-04
 
