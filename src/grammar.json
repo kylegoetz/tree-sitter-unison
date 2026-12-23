@@ -2623,8 +2623,8 @@
               "type": "SYMBOL",
               "name": "_record_access_at"
             },
-            "named": true,
-            "value": "at_token"
+            "named": false,
+            "value": "@"
           },
           {
             "type": "ALIAS",
@@ -2664,13 +2664,8 @@
             "value": "("
           },
           {
-            "type": "ALIAS",
-            "content": {
-              "type": "STRING",
-              "value": "@"
-            },
-            "named": true,
-            "value": "at_token"
+            "type": "STRING",
+            "value": "@"
           },
           {
             "type": "ALIAS",
@@ -2712,8 +2707,8 @@
             "type": "SYMBOL",
             "name": "_record_read_at"
           },
-          "named": true,
-          "value": "at_token"
+          "named": false,
+          "value": "@"
         },
         {
           "type": "ALIAS",
@@ -2746,8 +2741,8 @@
               "type": "SYMBOL",
               "name": "_record_access_at"
             },
-            "named": true,
-            "value": "at_token"
+            "named": false,
+            "value": "@"
           },
           {
             "type": "STRING",
@@ -4362,15 +4357,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_layout_start"
-        },
-        {
-          "type": "SYMBOL",
           "name": "_watch_expression"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_layout_end"
         }
       ]
     },
