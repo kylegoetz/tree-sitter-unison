@@ -395,8 +395,8 @@ static const char * const ts_symbol_names[] = {
   [sym__guard_layout_start] = "_guard_layout_start",
   [sym__destructuring_bind_start] = "_destructuring_bind_start",
   [sym_literal_text] = "literal_text",
-  [sym__record_access_at] = "at_token",
-  [sym__record_read_at] = "at_token",
+  [sym__record_access_at] = "@",
+  [sym__record_read_at] = "@",
   [sym__record_start] = "_record_start",
   [sym__record_update_start] = "_record_update_start",
   [sym_DUMMY] = "DUMMY",
@@ -668,8 +668,8 @@ static const TSSymbol ts_symbol_map[] = {
   [sym__guard_layout_start] = sym__guard_layout_start,
   [sym__destructuring_bind_start] = sym__destructuring_bind_start,
   [sym_literal_text] = sym_literal_text,
-  [sym__record_access_at] = sym__record_access_at,
-  [sym__record_read_at] = sym__record_access_at,
+  [sym__record_access_at] = anon_sym_AT,
+  [sym__record_read_at] = anon_sym_AT,
   [sym__record_start] = sym__record_start,
   [sym__record_update_start] = sym__record_update_start,
   [sym_DUMMY] = sym_DUMMY,
@@ -1228,11 +1228,11 @@ static const TSSymbolMetadata ts_symbol_metadata[] = {
   },
   [sym__record_access_at] = {
     .visible = true,
-    .named = true,
+    .named = false,
   },
   [sym__record_read_at] = {
     .visible = true,
-    .named = true,
+    .named = false,
   },
   [sym__record_start] = {
     .visible = false,
@@ -2038,7 +2038,6 @@ static const TSSymbol ts_alias_sequences[PRODUCTION_ID_COUNT][MAX_ALIAS_SEQUENCE
     [2] = alias_sym_term_type,
   },
   [19] = {
-    [1] = sym__record_access_at,
     [2] = sym_wordy_id,
   },
   [20] = {

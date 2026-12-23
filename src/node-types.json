@@ -2649,13 +2649,9 @@
       }
     },
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": true,
       "types": [
-        {
-          "type": "at_token",
-          "named": true
-        },
         {
           "type": "field_name",
           "named": true
@@ -2668,13 +2664,9 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": true,
       "types": [
-        {
-          "type": "at_token",
-          "named": true
-        },
         {
           "type": "field_name",
           "named": true
@@ -2773,13 +2765,9 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": true,
       "types": [
-        {
-          "type": "at_token",
-          "named": true
-        },
         {
           "type": "field_name",
           "named": true
@@ -3231,12 +3219,8 @@
     },
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
-        {
-          "type": "at_token",
-          "named": true
-        },
         {
           "type": "record_literal_field",
           "named": true
@@ -4623,10 +4607,6 @@
   },
   {
     "type": "and",
-    "named": true
-  },
-  {
-    "type": "at_token",
     "named": true
   },
   {

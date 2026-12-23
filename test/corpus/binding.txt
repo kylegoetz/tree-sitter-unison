@@ -1,4 +1,22 @@
 ===
+[Binding] top-level definition after a watch
+===
+> foo
+
+foo = 42
+---
+
+(unison
+  (watch_expression
+    (block_term
+      (regular_identifier)))
+  (term_declaration
+    (term_definition
+      (regular_identifier)
+      (block_term
+        (nat)))))
+
+===
 [Binding] destructuring a tuple
 ===
 x =
